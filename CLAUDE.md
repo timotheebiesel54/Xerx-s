@@ -12,3 +12,7 @@ La mémoire de tout le travail sur Xerxès est un vault Obsidian situé dans le 
 - HTML/CSS/JS vanilla, sans bundler ; scripts classiques chargés dans un ordre fixe, `js/main.js` en dernier.
 - Aucune nouvelle dépendance : GSAP, ScrollTrigger et Lenis sont dans `js/vendor/`.
 - Messages de commit en français (« Ajoute… », « Corrige… », préfixe de page si utile : « Maison : … »).
+
+## Structure (depuis le 2026-12-14)
+- `index.html` à la racine : page d'attente du **nouveau site** (en préparation).
+- `ancien-site/` : l'ancien site complet, mis de côté sans modification (seul `<base href>` passe à `/ancien-site/`), servi sur `/ancien-site/`. Les conventions ci-dessus (scripts dans un ordre fixe, `js/vendor/`) s'appliquent à cet ancien site.
