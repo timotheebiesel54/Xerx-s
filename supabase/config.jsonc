@@ -465,6 +465,15 @@
     // },
   },
 
+  // Fonctions Edge déployées sur le projet « Maison Xerxès 2 ».
+  // alerte-inscription : appelée uniquement par le déclencheur de la base, protégée par
+  // l'en-tête x-alerte-secret (pas de JWT).
+  "functions": {
+    "alerte-inscription": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,
