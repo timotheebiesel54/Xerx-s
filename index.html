@@ -67,17 +67,13 @@
       text-align: center;
     }
 
-    /* Le logo est centré sur l'écran à l'ouverture : la marge du haut vaut
-       la moitié de l'écran moins la moitié de la hauteur du logo
-       (largeur min(440px, 80vw), proportions 900 × 245).
-       La suite garde ses espacements ; si l'écran est trop petit, on scrolle. */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(50vh - min(440px, 80vw) * 245 / 1800) 1.5rem 3.5rem;
-      padding-top: calc(50svh - min(440px, 80vw) * 245 / 1800);
+      justify-content: center;
+      padding: 3rem 1.5rem 2rem;
     }
 
     .logo {
