@@ -133,6 +133,12 @@
       white-space: nowrap;
     }
     .lancement button:hover, .lancement button:focus-visible { text-decoration: underline; text-underline-offset: .35rem; outline: none; }
+    .lancement-note {
+      margin-top: .6rem;
+      font-size: .75rem;
+      letter-spacing: .02em;
+      color: rgba(255, 255, 255, .7);
+    }
     .lancement-message {
       min-height: 1.4em;
       margin-top: .7rem;
@@ -181,14 +187,14 @@
     <img class="logo" src="/images/logo.webp" alt="Maison Xerxès" width="900" height="245">
     <p class="accroche">Une nouvelle maison se prépare.</p>
 
-    <!-- data-endpoint : adresse du service qui enregistre les inscriptions (à brancher).
-         Tant qu'il est vide, l'inscription ouvre un e-mail prérempli vers contact@maisonxerxes.com. -->
-    <form class="lancement" data-endpoint="" novalidate>
+    <!-- Les inscriptions sont enregistrées dans Supabase (table inscriptions_lancement), voir le script en bas de page. -->
+    <form class="lancement" novalidate>
       <label class="lancement-titre" for="email-lancement">Être prévenu du lancement</label>
       <div class="lancement-ligne">
         <input id="email-lancement" type="email" name="email" placeholder="Email" autocomplete="email" required>
         <button type="submit">S'inscrire</button>
       </div>
+      <p class="lancement-note">Votre adresse sert uniquement à vous prévenir du lancement.</p>
     </form>
     <p class="lancement-message" role="status" aria-live="polite"></p>
 
@@ -217,26 +223,31 @@
           champ.focus();
           return;
         }
-        var endpoint = form.dataset.endpoint;
-        if (!endpoint) {
-          // Pas encore de service d'enregistrement : e-mail prérempli.
-          window.location.href = 'mailto:contact@maisonxerxes.com'
-            + '?subject=' + encodeURIComponent('Être prévenu du lancement')
-            + '&body=' + encodeURIComponent('Merci de me prévenir du lancement de Maison Xerxès : ' + email);
-          message.textContent = 'Merci. Il ne reste qu’à envoyer l’e-mail qui vient de s’ouvrir.';
-          return;
-        }
+        // Liste enregistrée dans Supabase (projet « Maison Xerxès 2 »).
+        // La clé publique peut être visible : le site peut seulement AJOUTER une adresse
+        // (règle de sécurité RLS, voir supabase/migrations/).
+        var SUPABASE_URL = 'https://qgwbyqedlcnxbrmybkzv.supabase.co';
+        var SUPABASE_CLE = 'sb_publishable_DVex6uiAT01n9uxkU6ipWQ_jVEKLmR8';
+        var bouton = form.querySelector('button');
+        bouton.disabled = true;
         message.textContent = 'Envoi…';
-        fetch(endpoint, {
+        fetch(SUPABASE_URL + '/rest/v1/inscriptions_lancement', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email: email })
+          headers: {
+            'apikey': SUPABASE_CLE,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({ email: email.toLowerCase() })
         }).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+          // 409 : adresse déjà inscrite, on remercie simplement.
+          if (!r.ok && r.status !== 409) throw new Error(r.status);
           form.reset();
           message.textContent = 'Merci, vous serez prévenu du lancement.';
         }).catch(function () {
           message.textContent = 'Une erreur est survenue. Vous pouvez aussi nous écrire.';
+        }).then(function () {
+          bouton.disabled = false;
         });
       });
     })();

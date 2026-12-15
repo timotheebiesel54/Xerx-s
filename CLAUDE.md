@@ -15,6 +15,7 @@ La mémoire de tout le travail sur Xerxès est un vault Obsidian situé dans le 
 
 ## Structure (depuis le 2026-12-14)
 - `index.html` à la racine : page d'attente du **nouveau site** (en préparation).
+- `supabase/` : configuration et migrations Supabase du nouveau site (projet « Maison Xerxès 2 », ref `qgwbyqedlcnxbrmybkzv`). Toute modification de la base passe par une migration dans `supabase/migrations/`. Le dossier `upabase/` est l'ancien schéma de la boutique, jamais appliqué à ce projet.
 - `ancien-site/` : l'ancien site complet, mis de côté sans modification (seul `<base href>` passe à `/ancien-site/`), servi sur `/ancien-site/`. Les conventions ci-dessus (scripts dans un ordre fixe, `js/vendor/`) s'appliquent à cet ancien site.
 
 ## Identité visuelle (nouveau site)
