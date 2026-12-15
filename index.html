@@ -79,8 +79,6 @@
     .logo {
       width: min(440px, 80vw);
       height: auto;
-      opacity: 0;
-      animation: apparition 1.6s ease forwards;
     }
 
     .accroche {
@@ -88,23 +86,27 @@
       font-size: clamp(1.1rem, 2.4vw, 1.45rem);
       color: var(--encre-2);
       letter-spacing: .02em;
-      opacity: 0;
-      animation: apparition 1.6s ease .7s forwards;
     }
 
-    /* Formulaire d'une ligne « être prévenu du lancement » */
+    /* Formulaire « être prévenu du lancement » : libellé au-dessus, champ et bouton sur une ligne */
     .lancement {
       margin-top: 2.25rem;
       width: min(440px, 100%);
+    }
+    .lancement-titre {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: .02em;
+      margin-bottom: .4rem;
+    }
+    .lancement-ligne {
       display: flex;
       align-items: flex-end;
       gap: 1rem;
       border-bottom: 1px solid var(--trait);
-      transition: border-color .4s ease;
-      opacity: 0;
-      animation: apparition 1.6s ease .85s forwards;
+      text-align: left;
     }
-    .lancement:focus-within { border-color: var(--encre); }
+    .lancement-ligne:focus-within { border-color: var(--encre); }
     .lancement input {
       flex: 1;
       min-width: 0;
@@ -148,9 +150,6 @@
       text-decoration: none;
       border-bottom: 1px solid var(--trait);
       padding-bottom: .3rem;
-      transition: border-color .4s ease;
-      opacity: 0;
-      animation: apparition 1.6s ease 1s forwards;
     }
     .contact:hover, .contact:focus-visible { border-color: var(--encre); }
 
@@ -163,32 +162,18 @@
       padding: 1.5rem 1.5rem 1.75rem;
       font-size: .8rem;
       letter-spacing: .08em;
-      opacity: 0;
-      animation: apparition 1.6s ease 1.2s forwards;
     }
     .reseaux { display: flex; gap: .9rem; }
     .reseaux a {
       display: block;
       color: var(--encre);
       opacity: .85;
-      transition: opacity .3s ease;
     }
     .reseaux a:hover, .reseaux a:focus-visible { opacity: 1; }
     .reseaux svg { display: block; width: 17px; height: 17px; fill: currentColor; }
 
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
 
-    @keyframes apparition {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      .logo, .accroche, .lancement, .contact, footer { animation: none; opacity: 1; }
-    }
   </style>
 </head>
 <body>
@@ -199,9 +184,11 @@
     <!-- data-endpoint : adresse du service qui enregistre les inscriptions (à brancher).
          Tant qu'il est vide, l'inscription ouvre un e-mail prérempli vers contact@maisonxerxes.com. -->
     <form class="lancement" data-endpoint="" novalidate>
-      <label class="sr-only" for="email-lancement">Votre adresse e-mail</label>
-      <input id="email-lancement" type="email" name="email" placeholder="Être prévenu du lancement" autocomplete="email" required>
-      <button type="submit">S'inscrire</button>
+      <label class="lancement-titre" for="email-lancement">Être prévenu du lancement</label>
+      <div class="lancement-ligne">
+        <input id="email-lancement" type="email" name="email" placeholder="Email" autocomplete="email" required>
+        <button type="submit">S'inscrire</button>
+      </div>
     </form>
     <p class="lancement-message" role="status" aria-live="polite"></p>
 
