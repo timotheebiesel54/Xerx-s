@@ -20,4 +20,5 @@ La mémoire de tout le travail sur Xerxès est un vault Obsidian situé dans le 
 ## Identité visuelle (nouveau site)
 - **Police : Gilda Display partout**, pour tout le texte du site (titres, paragraphes, liens, boutons). Hébergée dans `fonts/` (woff2, licence SIL OFL dans `fonts/OFL-GildaDisplay.txt`), déclarée en `@font-face`, repli `Georgia, 'Times New Roman', serif`. Une seule graisse (400) et pas d'italique : ne pas utiliser `font-style: italic` ni d'autres graisses (le navigateur les simulerait).
 - Fond `#A14E3A` (terracotta), texte en blanc.
+- **Aucune animation** sur le nouveau site (ni apparition, ni transition) : demandé par le client le 2026-12-15.
 - Logo : `images/logo.webp` (« Maison Xerxès Genève » en blanc, fond transparent). Favicon : monogramme X blanc sur terracotta.
